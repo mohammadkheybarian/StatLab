@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StatLab | Statistical Analysis Toolkit</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css')}}">
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <h1>Stat<span>Lab</span></h1>
+            <p>Statistical Analysis Toolkit</p>
+        </div>
+        <div class="header-label">
+            DESCRIPTIVE STATISTICS
+        </div>
+    </header>
+    <main class="container">
+        <section class="intro">
+            <p class="eyebrow">DATA ANALYSE MADE SIMPLE</p>
+            <h2>Understand Your Data</h2>
+            <p class="description">
+                Analyze your numerical datasets and discover meaningful statistical insights.
+            </p>
+        </section>
+    </main>
+    <section class="input-section">
+        <div class="section-heading">
+            <h3>Enter Your Dataset</h3>
+            <p>Seprate your numerical values withs cammas.</p>
+        </div>
+        <form method="POST" action="{{url_for('index')}}">
+            <label for="data">Your Data</label>
+
+            <textarea name="data" id="data" placeholder="Example: 12,15,18,20,25,30" required></textarea>
+            
+            <button type="submit">Analyze Dataset</button>
+        </form>
+    </section>
+    {% if error %}
+    <div class="error-message">
+        <strong>Analysis Error</strong>
+        <p>{{error}}</p>
+    </div>
+    {% endif %}
+    {% if results %}
+    <section class="results-section">
+        <div class="section-heading">
+            <h3>Analysis Results</h3>
+            <p>Statistical summary of your dataset</p>
+        </div>
+        <div class="results-grid">
+            <div class="result-card">
+                <p>Median</p>
+                <h4>{{"%.4f"|format(results.median)}}</h4>
+            </div>
+            <div class="result-card">
+                <p>Mode</p>
+                <h4>{{results.mode|join(", ")}}</h4>
+            </div>
+            <div class="result-card">
+                <p>Range</p>
+                <h4>{{ "%.4f"|format(results.range) }}</h4>
+            </div>
+            <div class="result-card">
+                <p>Population Variance</p>
+                <h4>{{ "%.4f"|format(results.population_variance) }}</h4>
+            </div>
+            <div class="result-card">
+                <p>Sample Variance</p>
+                <h4>{{ "%.4f"|format(results.sample_variance) }}</h4>
+            </div>
+            <div class="result-card">
+                <p>Population Std. Deviation</p>
+                <h4>{{ "%.4f"|format(results.population_std) }}</h4>
+            </div>
+            <div class="result-card">
+                <p>Sample Std. Deviation</p>
+                <h4>{{ "%.4f"|format(results.sample_std) }}</h4>
+            </div>
+            <div class="result-card">
+                <p>Q1</p>
+                <h4>{{ "%.4f"|format(results.q1) }}</h4>
+            </div>
+            <div class="result-card">
+                <p>Q2</p>
+                <h4>{{ "%.4f"|format(results.q2) }}</h4>
+            </div>
+            <div class="result-card">
+                <p>Q3</p>
+                <h4>{{ "%.4f"|format(results.q3) }}</h4>
+            </div>
+            <div class="result-card">
+                <p>Interquartile Range</p>
+                <h4>{{ "%.4f"|format(results.iqr) }}</h4>
+            </div>
+        </div>
+        <div class="dataset-info">
+            <h3>Dataset Information</h3>
+            <p>
+                Number of Observations
+                <strong>{{ results.count }}</strong>
+            </p>
+            <p>
+                Sorted Date:
+                <strong>{{ results.sorted_data|join(", ")}}</strong>
+            </p>
+        </div>
+    
+    </section>
+    {% endif %}
+
+    <footer class="footer">
+
+        <p>StatLab © 2026</p>
+
+        <p>Built with Python & Flask</p>
+
+    </footer>
+
+
+
+</body>
+</html>
